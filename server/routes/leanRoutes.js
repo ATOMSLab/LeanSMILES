@@ -84,7 +84,7 @@ function buildDatasetTsv(datasetId, customRows) {
       const cells = splitCsvLine(lines[i])
       const name = cells[0] || `Compound_${i + 1}`
       const bp = cells[4]
-      const smiles = cells[6]
+      const smiles = cells[7]
       if (smiles && bp && !Number.isNaN(Number(bp))) {
         const split = rows.length % 5 === 0 ? 'test' : 'train'
         rows.push(`${name}\t${smiles}\t${bp}\t${split}`)

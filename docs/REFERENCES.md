@@ -153,7 +153,7 @@ follows each entry.
     recent ChEMBL update. `zdrazilChEMBLDatabase20232024`
 - [`datasets/ThermoPropertiesSMILES.csv`](../datasets/ThermoPropertiesSMILES.csv):
   molecular weight, critical temperature, acentric factor and boiling point for
-  6,031 compounds, with SMILES.
+  5,997 compounds, with SMILES.
   - Joss, L. & Müller, E.A. (2019), *Machine learning for fluid property
     correlations: Classroom examples with MATLAB*, Journal of Chemical
     Education 96(4), 697–703.
@@ -163,7 +163,43 @@ follows each entry.
     name with the code in the course's Lecture 18 notebook (that notebook's
     extra-credit problem). The isomeric SMILES come from the NCI/CADD Chemical
     Identifier Resolver and the canonical SMILES from PubChem (see Software).
-    "Did not work" marks a failed lookup.
+    "Did not work" marks a failed lookup. The last column, `SMILES (RDKit)`, is the
+    one the website reads. It is RDKit 2024.03.3's canonical SMILES of the isomeric
+    string, or of the canonical string when the isomeric lookup failed. Where the two
+    lookups give different molecules, it uses the one whose molecular weight matches the
+    `molweight` column; where the weight does not decide, the structure was chosen by
+    hand from the name and the boiling point. Salts are written as one covalent molecule
+    (`Cl[Al](Cl)Cl`). Two compounds take a structure that neither lookup gave:
+    trimethyl nonanone as 2,6,8-trimethyl-4-nonanone, and dichlorobenzyl chloride as
+    3,4-dichlorobenzyl chloride, whose listed boiling point (396.15 K) is its value at
+    0.019 bar in the NIST WebBook. Where both lookups failed, the structure was written
+    from the name or looked up again under a cleaned name (typos fixed, "(±)" or "cis and
+    trans" removed, in which case the string carries no stereochemistry). Names with
+    cis/trans in the older style, such as `1,cis-2,trans-3-trimethylcyclopentane`, were
+    built from the name and checked: on a 3D model for rings, by CIP label for double
+    bonds, where cis means (Z) as in the NIST WebBook (cis-2-chloro-2-butene is the (Z)
+    isomer, Tb 339.95 K). Where both lookups gave a wrong structure (the molecule twice,
+    hydrogens left out on silanes, a hydroperoxide split into pieces), it was corrected
+    by hand. Every structure matches the `molweight` column, and our parser reads every
+    one.
+  - The source has 6,031 compounds; 34 were removed because they have no single
+    structure that fits the file:
+    - 15 mixtures of isomers: 2-methyl-1-propene tetramer, 3(4)-methylstyrene,
+      4-nonylphenol, cresol mixture, diethylcyclohexane, dimethylnaphthalene, isobutene
+      trimer, methylpentadiene, mixo-dichlorobutane, octane mixture, octyl alcohol,
+      tert-nonyl mercaptan, tetradecanol, triethylbenzene, and xylenes.
+    - 5 boranes, whose bridging hydrogens SMILES cannot write: diborane, diborane
+      hydrobromide, tetraborane, pentaborane, decaborane.
+    - 4 hypervalent halogen fluorides that RDKit does not read: chlorine trifluoride,
+      chlorine pentafluoride, iodine heptafluoride, perchloryl fluoride.
+    - 5 whose `molweight` is not that of the named compound:
+      2-(4-isobutylphenyl)butyric acid, dehydroabietic acid, diethylene glycol
+      monopropyl ether, trisilazane, and phosphorus (V) sulfide (listed as P₂S₅; the
+      molecule is P₄S₁₀).
+    - Red and white phosphorus, whose `molweight` is that of one P atom.
+    - 1-methylbiphenyl (the name gives no valid position), cobalt nitrosyl
+      tricarbonyl (no lookup gave a structure), and isoagatholal (a name no lookup
+      found).
 
 ## Teaching material
 
